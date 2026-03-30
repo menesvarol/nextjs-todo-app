@@ -1,9 +1,22 @@
-import React from 'react'
+import TodosType from "@/types/TodoType";
 
-function TodoList() {
+type TodoListProps = {
+  todos: TodosType[];
+};
+
+function TodoList({ todos }: TodoListProps) {
   return (
-    <div>TodoList</div>
-  )
+    <ul>
+      {todos.map((todo: TodosType) => {
+        return (
+          <li key={todo.id}>
+            <span>id: {todo.id}</span>
+            <p>{todo.todoText}</p>
+          </li>
+        );
+      })}
+    </ul>
+  );
 }
 
-export default TodoList
+export default TodoList;
